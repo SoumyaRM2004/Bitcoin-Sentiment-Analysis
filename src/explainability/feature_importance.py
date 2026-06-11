@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 import pandas as pd
 
-from config.config import FEATURE_IMPORTANCE_FILE, MODEL_DIR
+from config.config import FEATURE_IMPORTANCE_FILE, REPORTS_DIR
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -166,8 +166,8 @@ def save_feature_importance(importance_data: Dict[str, Any]) -> None:
             Values may contain pandas DataFrames — these are converted
             to lists of records before serialisation.
     """
-    output_path = MODEL_DIR / FEATURE_IMPORTANCE_FILE
-    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    output_path = REPORTS_DIR / FEATURE_IMPORTANCE_FILE
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
     def _convert(obj: Any) -> Any:
         """Recursively make the structure JSON-serialisable."""

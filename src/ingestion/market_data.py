@@ -89,6 +89,7 @@ def fetch_market_data(
         raise ValueError(f"Missing expected columns after download: {missing}")
 
     df = df[expected_cols].copy()
+    df["volume"] = df["volume"].astype(float)
 
     # ------------------------------------------------------------------
     # Date handling — move index to a column, ensure datetime dtype
@@ -148,6 +149,8 @@ def load_market_data() -> pd.DataFrame:
 
     try:
         df = pd.read_csv(cache_path, parse_dates=["date"], index_col="date")
+        if "volume" in df.columns:
+            df["volume"] = df["volume"].astype(float)
     except Exception as exc:
         logger.error("Failed to load cached market data: %s", exc)
         raise
@@ -159,3 +162,11 @@ def load_market_data() -> pd.DataFrame:
         df.index.max().date(),
     )
     return df
+
+
+def collect() -> None:
+    """Orchestrator entry point — fetch and save market data."""
+    logger.info("Starting market data collection via collect() …")
+    fetch_market_data()
+    logger.info("Market data collection via collect() complete.")
+

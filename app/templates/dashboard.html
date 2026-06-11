@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Bitcoin Risk Analytics{% endblock %}
+
+{% block content %}
+<!-- ================================================================== -->
+<!-- HEADER                                                             -->
+<!-- ================================================================== -->
+<section class="dashboard-header animate-fade-in">
+    <div class="header-text">
+        <h1 class="page-title">Bitcoin Risk Analytics</h1>
+        <p class="page-subtitle">Market Risk Detection &amp; Early Warning System</p>
+    </div>
+    <div class="header-meta">
+        <span class="header-timestamp" id="headerTimestamp"></span>
+        <span class="header-badge" id="modeBadge">Loading…</span>
+    </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- SPEEDOMETER GAUGES ROW                                             -->
+<!-- ================================================================== -->
+<section class="gauge-row animate-fade-in delay-1">
+    <div class="card gauge-card">
+        <h3 class="card-label">Bitcoin Risk Score</h3>
+        <div class="gauge-container" id="gaugeRiskScore"></div>
+        <div class="gauge-details">
+            <span class="gauge-band" id="riskBandLabel">—</span>
+            <span class="gauge-confidence" id="riskConfidence">Confidence: —</span>
+        </div>
+    </div>
+
+    <div class="card gauge-card">
+        <h3 class="card-label">Market Sentiment</h3>
+        <div class="gauge-container" id="gaugeSentiment"></div>
+        <div class="gauge-details">
+            <span class="gauge-band" id="sentimentLabel">—</span>
+            <span class="gauge-sub" id="sentimentSub">Fear &amp; Greed Index</span>
+        </div>
+    </div>
+
+    <div class="card gauge-card">
+        <h3 class="card-label">Market Attention</h3>
+        <div class="gauge-container" id="gaugeAttention"></div>
+        <div class="gauge-details">
+            <span class="gauge-band" id="attentionLabel">—</span>
+            <span class="gauge-sub" id="attentionSub">Google Trends Interest</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- KEY METRICS CARDS ROW                                              -->
+<!-- ================================================================== -->
+<section class="metrics-row animate-fade-in delay-2">
+    <div class="card metric-card">
+        <div class="metric-icon">₿</div>
+        <div class="metric-body">
+            <span class="metric-label">BTC Price</span>
+            <span class="metric-value" id="metricPrice">—</span>
+            <span class="metric-change" id="metricPriceChange">—</span>
+        </div>
+    </div>
+
+    <div class="card metric-card">
+        <div class="metric-icon">⚡</div>
+        <div class="metric-body">
+            <span class="metric-label">7-Day Volatility</span>
+            <span class="metric-value" id="metricVolatility">—</span>
+            <span class="metric-change" id="metricVolTrend">—</span>
+        </div>
+    </div>
+
+    <div class="card metric-card">
+        <div class="metric-icon">🎯</div>
+        <div class="metric-body">
+            <span class="metric-label">Prediction Confidence</span>
+            <span class="metric-value" id="metricConfidence">—</span>
+            <span class="metric-change" id="metricAgreement">—</span>
+        </div>
+    </div>
+
+    <div class="card metric-card">
+        <div class="metric-icon">🔔</div>
+        <div class="metric-body">
+            <span class="metric-label">Active Alerts</span>
+            <span class="metric-value" id="metricAlerts">—</span>
+            <span class="metric-change" id="metricAlertStatus">—</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- CHARTS ROW                                                         -->
+<!-- ================================================================== -->
+<section class="charts-row animate-fade-in delay-3">
+    <div class="card chart-card chart-card-wide">
+        <h3 class="card-label">Bitcoin Price &amp; Risk Score</h3>
+        <div class="chart-container" id="chartPriceRisk"></div>
+    </div>
+
+    <div class="card chart-card">
+        <h3 class="card-label">Feature Importance</h3>
+        <div class="chart-container" id="chartFeatureImportance"></div>
+    </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- BOTTOM ROW — TABLE + MODEL PERFORMANCE                             -->
+<!-- ================================================================== -->
+<section class="bottom-row animate-fade-in delay-4">
+    <div class="card table-card">
+        <h3 class="card-label">Recent Risk Predictions</h3>
+        <div class="table-wrapper">
+            <table class="data-table" id="recentPredictionsTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Risk Score</th>
+                        <th>Risk Band</th>
+                        <th>BTC Price</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody id="recentPredictionsBody">
+                    <tr><td colspan="5" class="table-loading">Loading data…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card chart-card">
+        <h3 class="card-label">Model Performance Comparison</h3>
+        <div class="chart-container" id="chartModelPerformance"></div>
+    </div>
+</section>
+{% endblock %}

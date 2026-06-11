@@ -28,7 +28,7 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import TimeSeriesSplit, cross_val_score
 
-from config.config import CV_FOLDS, EVALUATION_REPORT_FILE, MODEL_DIR
+from config.config import CV_FOLDS, EVALUATION_REPORT_FILE, REPORTS_DIR
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -273,8 +273,8 @@ def save_evaluation_report(results: Dict[str, Any]) -> None:
         results: Evaluation results dictionary produced by
             :func:`evaluate_all_models`.
     """
-    report_path = MODEL_DIR / EVALUATION_REPORT_FILE
-    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    report_path = REPORTS_DIR / EVALUATION_REPORT_FILE
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
     def _convert(obj: Any) -> Any:
         """Recursively convert numpy types to Python-native types."""

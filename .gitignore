@@ -17,10 +17,7 @@ dist/
 build/
 
 # --- Data Artifacts (large / generated) ---
-data/raw/*.csv
-data/processed/*.csv
-data/models/*.joblib
-data/models/*.pkl
+data/
 
 # --- Logs ---
 logs/

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Prediction — Bitcoin Risk Analytics{% endblock %}
+
+{% block content %}
+<!-- ================================================================== -->
+<!-- HEADER                                                             -->
+<!-- ================================================================== -->
+<section class="dashboard-header animate-fade-in">
+    <div class="header-text">
+        <h1 class="page-title">Risk Prediction Engine</h1>
+        <p class="page-subtitle">Generate predictions with SHAP-powered model explainability</p>
+    </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- PREDICTION FORM + RESULTS LAYOUT                                   -->
+<!-- ================================================================== -->
+<div class="prediction-layout">
+    <!-- ============================================================ -->
+    <!-- LEFT COLUMN — INPUT FORM                                     -->
+    <!-- ============================================================ -->
+    <section class="card prediction-form-card animate-fade-in delay-1">
+        <h3 class="card-label">Feature Inputs</h3>
+        <p class="card-description">Adjust values below or keep the latest observed data. All fields pre-populated from the most recent dataset row.</p>
+
+        <form id="predictionForm" onsubmit="return false;">
+            {% for group_name, features in feature_groups.items() %}
+            <fieldset class="feature-group">
+                <legend class="feature-group-legend">{{ group_name }}</legend>
+                <div class="feature-grid">
+                    {% for feat in features %}
+                    <div class="feature-field">
+                        <label for="feat_{{ feat }}">{{ feat }}</label>
+                        <input
+                            type="number"
+                            step="any"
+                            id="feat_{{ feat }}"
+                            name="{{ feat }}"
+                            value="{{ latest_values.get(feat, 0.0) }}"
+                            class="feature-input"
+                        >
+                    </div>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" id="btnPredict" onclick="submitPrediction()">
+                    <span class="btn-icon">⚡</span>
+                    Generate Prediction
+                </button>
+                <button type="reset" class="btn btn-secondary" id="btnReset">
+                    <span class="btn-icon">↺</span>
+                    Reset to Defaults
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- RIGHT COLUMN — RESULTS                                       -->
+    <!-- ============================================================ -->
+    <section class="prediction-results-column">
+
+        <!-- Prediction Result Card (hidden until prediction runs) -->
+        <div class="card prediction-result-card animate-fade-in" id="predictionResultCard" style="display: none;">
+            <h3 class="card-label">Prediction Result</h3>
+
+            <!-- Risk banner -->
+            <div class="risk-banner" id="riskBanner">
+                <span class="risk-banner-label" id="riskBannerLabel">—</span>
+            </div>
+
+            <!-- Gauge -->
+            <div class="gauge-container gauge-container-lg" id="predictionGauge"></div>
+
+            <div class="prediction-meta">
+                <div class="prediction-meta-item">
+                    <span class="meta-label">Risk Score</span>
+                    <span class="meta-value" id="predRiskScore">—</span>
+                </div>
+                <div class="prediction-meta-item">
+                    <span class="meta-label">Risk Band</span>
+                    <span class="meta-value" id="predRiskBand">—</span>
+                </div>
+                <div class="prediction-meta-item">
+                    <span class="meta-label">Confidence</span>
+                    <span class="meta-value" id="predConfidence">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SHAP Explanation Card -->
+        <div class="card shap-card animate-fade-in" id="shapCard" style="display: none;">
+            <h3 class="card-label">SHAP Explanation</h3>
+            <p class="card-description">Feature contributions to this prediction. <span style="color:#ff4444;">Red</span> = pushes toward High Risk, <span style="color:#00ff88;">Green</span> = pushes toward Low Risk.</p>
+            <div class="chart-container" id="chartSHAP"></div>
+        </div>
+
+        <!-- Model Agreement Panel -->
+        <div class="card agreement-card animate-fade-in" id="agreementCard" style="display: none;">
+            <h3 class="card-label">Model Agreement</h3>
+            <div class="model-agreement-grid" id="modelAgreementGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+    </section>
+</div>
+{% endblock %}

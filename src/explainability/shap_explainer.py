@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 import shap
 
-from config.config import MODEL_DIR, SHAP_RESULTS_FILE
+from config.config import REPORTS_DIR, SHAP_RESULTS_FILE
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -294,8 +294,8 @@ def save_shap_results(results: Dict[str, Any]) -> None:
         results: Combined SHAP results dictionary (typically one entry
             per model).
     """
-    report_path = MODEL_DIR / SHAP_RESULTS_FILE
-    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    report_path = REPORTS_DIR / SHAP_RESULTS_FILE
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
     def _convert(obj: Any) -> Any:
         """Recursively convert numpy types to JSON-serialisable types."""

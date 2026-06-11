@@ -168,22 +168,13 @@ def validate_schema(
     return passed, errors
 
 
-def _dtype_compatible(actual: np.dtype, expected: str) -> bool:
-    """Check whether *actual* dtype is compatible with *expected*.
+def _dtype_compatible(actual: Any, expected: str) -> bool:
+    """Check whether *actual* dtype is compatible with *expected*."""
+    # Special handling for "object" and string types
+    if expected == "object":
+        if str(actual) in ("object", "string", "string[python]") or "string" in str(actual):
+            return True
 
-    Compatibility rules:
-    - Exact match (after ``np.dtype`` coercion) → compatible.
-    - Both are numeric sub-dtypes of the same kind → compatible.
-    - ``object`` matches ``object``.
-    - ``datetime64`` matches any ``datetime64[…]`` variant.
-
-    Args:
-        actual: The actual numpy dtype.
-        expected: The expected dtype string from the schema.
-
-    Returns:
-        ``True`` if compatible.
-    """
     try:
         expected_dtype = np.dtype(expected)
     except TypeError:
@@ -194,21 +185,29 @@ def _dtype_compatible(actual: np.dtype, expected: str) -> bool:
     if actual == expected_dtype:
         return True
 
-    # datetime64 family
-    if np.issubdtype(actual, np.datetime64) and np.issubdtype(
-        expected_dtype, np.datetime64
-    ):
-        return True
+    # Check using standard numpy issubdtype but guard against pandas extension dtypes raising TypeError
+    try:
+        if np.issubdtype(actual, np.datetime64) and np.issubdtype(
+            expected_dtype, np.datetime64
+        ):
+            return True
+    except TypeError:
+        pass
 
-    # Numeric family (int ↔ int, float ↔ float)
-    if np.issubdtype(actual, np.integer) and np.issubdtype(
-        expected_dtype, np.integer
-    ):
-        return True
+    try:
+        if np.issubdtype(actual, np.integer) and np.issubdtype(
+            expected_dtype, np.integer
+        ):
+            return True
+    except TypeError:
+        pass
 
-    if np.issubdtype(actual, np.floating) and np.issubdtype(
-        expected_dtype, np.floating
-    ):
-        return True
+    try:
+        if np.issubdtype(actual, np.floating) and np.issubdtype(
+            expected_dtype, np.floating
+        ):
+            return True
+    except TypeError:
+        pass
 
     return False

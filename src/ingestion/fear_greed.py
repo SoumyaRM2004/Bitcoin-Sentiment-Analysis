@@ -157,3 +157,11 @@ def load_fear_greed_data() -> pd.DataFrame:
         df.index.max().date(),
     )
     return df
+
+
+def collect() -> None:
+    """Orchestrator entry point — fetch and save Fear & Greed data."""
+    logger.info("Starting Fear & Greed collection via collect() …")
+    fetch_fear_greed_index()
+    logger.info("Fear & Greed collection via collect() complete.")
+

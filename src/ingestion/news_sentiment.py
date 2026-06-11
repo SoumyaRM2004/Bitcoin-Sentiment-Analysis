@@ -273,7 +273,7 @@ def generate_synthetic_news_sentiment(market_df: pd.DataFrame) -> pd.DataFrame:
     rng = np.random.default_rng(seed=42)
 
     df = market_df[["close", "volume"]].copy()
-    df["daily_return"] = df["close"].pct_change()
+    df["daily_return"] = df["close"].pct_change().fillna(0.0)
 
     # ------------------------------------------------------------------
     # Map returns to a compound-like sentiment in [-1, 1]
@@ -344,3 +344,18 @@ def load_news_sentiment() -> pd.DataFrame | None:
 
     logger.info("Loaded sentiment data: %d rows", len(df))
     return df
+
+
+def collect() -> None:
+    """Orchestrator entry point — load cached sentiment or generate synthetic fallback."""
+    logger.info("Starting news sentiment collection via collect() …")
+    cached = load_news_sentiment()
+    if cached is not None:
+        logger.info("News sentiment loaded from cache.")
+    else:
+        logger.warning("No cached news sentiment found. Generating synthetic fallback.")
+        from src.ingestion.market_data import load_market_data
+        market_df = load_market_data()
+        generate_synthetic_news_sentiment(market_df)
+    logger.info("News sentiment collection via collect() complete.")
+

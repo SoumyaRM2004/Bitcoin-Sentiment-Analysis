@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bitcoin Risk Analytics — Professional Market Risk Detection & Early Warning Dashboard">
+    <meta name="theme-color" content="#0a0e1a">
+    <title>{% block title %}Bitcoin Risk Analytics{% endblock %}</title>
+
+    <!-- Google Fonts — Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- ================================================================== -->
+    <!-- SIDEBAR NAVIGATION                                                 -->
+    <!-- ================================================================== -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">BRA</span>
+            </div>
+            <span class="sidebar-subtitle">Risk Analytics</span>
+        </div>
+
+        <ul class="sidebar-nav">
+            <li class="nav-item {% if page == 'dashboard' %}active{% endif %}">
+                <a href="{{ url_for('main.dashboard') }}" class="nav-link" title="Dashboard">
+                    <span class="nav-icon">◉</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item {% if page == 'prediction' %}active{% endif %}">
+                <a href="{{ url_for('main.prediction') }}" class="nav-link" title="Prediction">
+                    <span class="nav-icon">🔮</span>
+                    <span class="nav-label">Prediction</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                <span class="status-text">System Online</span>
+            </div>
+            <div class="sidebar-version">v1.0.0</div>
+        </div>
+    </nav>
+
+    <!-- Mobile hamburger toggle -->
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+    </button>
+
+    <!-- ================================================================== -->
+    <!-- MAIN CONTENT                                                       -->
+    <!-- ================================================================== -->
+    <main class="main-content" id="mainContent">
+        {% block content %}{% endblock %}
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <span class="footer-brand">◆ Bitcoin Risk Analytics Platform</span>
+                <span class="footer-separator">|</span>
+                <span class="footer-copy">&copy; {{ now().year if now is defined else "2026" }} — Market Risk Detection &amp; Early Warning System</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+    <!-- Sidebar toggle logic -->
+    <script>
+    (function() {
+        const toggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const main = document.getElementById('mainContent');
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            overlay.classList.add('visible');
+            document.body.classList.add('sidebar-open');
+        }
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('visible');
+            document.body.classList.remove('sidebar-open');
+        }
+
+        toggle.addEventListener('click', function() {
+            if (sidebar.classList.contains('open')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+
+        overlay.addEventListener('click', closeSidebar);
+    })();
+    </script>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

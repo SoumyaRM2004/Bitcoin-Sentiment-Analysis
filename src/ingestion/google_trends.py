@@ -252,3 +252,11 @@ def load_google_trends() -> pd.DataFrame | None:
 
     logger.info("Loaded Google Trends data: %d rows", len(df))
     return df
+
+
+def collect() -> None:
+    """Orchestrator entry point — fetch and save Google Trends data."""
+    logger.info("Starting Google Trends collection via collect() …")
+    fetch_google_trends()
+    logger.info("Google Trends collection via collect() complete.")
+
