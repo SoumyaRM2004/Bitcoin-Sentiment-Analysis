@@ -424,12 +424,45 @@ def api_predict():
         confidence = 0.85
 
     # SHAP explanation (use stored or generate demo)
-    shap_data = current_app.config.get("SHAP_RESULTS")
     shap_explanation: Dict[str, Any] = {"features": [], "values": [], "base_value": 0.5}
-    if shap_data and isinstance(shap_data, dict):
-        shap_explanation = shap_data
+    if models:
+        try:
+            from src.explainability.shap_explainer import explain_single_prediction
+            # Use xgboost if available, else random_forest, else first model
+            model_name = "xgboost" if "xgboost" in models else list(models.keys())[0]
+            model_obj = models[model_name]
+            
+            # Since model_obj is loaded as the fitted model directly
+            # For logistic regression we would need the scaler
+            model_scaler = scaler if model_name == "logistic_regression" else None
+            
+            X_single = pd.DataFrame([feature_vector], columns=all_features)
+            local_res = explain_single_prediction(model_obj, X_single, model_name, scaler=model_scaler)
+            
+            # Extract features and values, sort by absolute SHAP value magnitude
+            shap_dict = local_res.get("shap_values", {})
+            sorted_shap = sorted(shap_dict.items(), key=lambda kv: abs(kv[1]), reverse=True)
+            
+            # Take top 10 most impactful features locally
+            top_shap = sorted_shap[:10]
+            
+            shap_explanation = {
+                "features": [item[0] for item in top_shap],
+                "values": [float(item[1]) for item in top_shap],
+                "base_value": float(local_res.get("base_value", 0.5))
+            }
+        except Exception as exc:
+            logger.warning("Failed to generate real-time SHAP explanation: %s", exc)
+            # Fallback to demo layout structure
+            n_feats = min(10, len(all_features))
+            shap_vals = np.random.randn(n_feats) * 0.1
+            shap_explanation = {
+                "features": all_features[:n_feats],
+                "values": [float(round(v, 4)) for v in shap_vals],
+                "base_value": 0.5,
+            }
     else:
-        # Generate illustrative SHAP values
+        # Demo mode — generate illustrative SHAP values
         n_feats = min(10, len(all_features))
         shap_vals = np.random.randn(n_feats) * 0.1
         shap_explanation = {

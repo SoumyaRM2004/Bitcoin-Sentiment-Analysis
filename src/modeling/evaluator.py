@@ -102,6 +102,8 @@ def evaluate_model(
 
     # ROC curve data
     fpr, tpr, thresholds = roc_curve(y_test, y_proba)
+    if len(thresholds) > 0 and np.isinf(thresholds[0]):
+        thresholds[0] = float(np.max(y_proba)) + 1.0 if len(y_proba) > 0 else 2.0
     roc_data = {
         "fpr": fpr.tolist(),
         "tpr": tpr.tolist(),
