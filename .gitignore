@@ -1,0 +1,53 @@
+# ============================================================================
+# Bitcoin Risk Analytics — Git Exclusions
+# ============================================================================
+
+# --- Virtual Environment ---
+venv/
+env/
+.venv/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# --- Data Artifacts (large / generated) ---
+data/raw/*.csv
+data/processed/*.csv
+data/models/*.joblib
+data/models/*.pkl
+
+# --- Logs ---
+logs/
+*.log
+
+# --- Database (generated) ---
+database/*.db
+database/*.sqlite
+
+# --- Reports (generated) ---
+reports/*.html
+reports/*.json
+reports/*.pdf
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Environment ---
+.env
+.env.local
+
+# --- Jupyter ---
+.ipynb_checkpoints/

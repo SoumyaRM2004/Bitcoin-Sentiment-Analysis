@@ -1,0 +1,38 @@
+# ============================================================================
+# Bitcoin Risk Analytics — Python Dependencies
+# ============================================================================
+# Install: pip install -r requirements.txt
+# Optional (FinBERT): pip install transformers torch
+# ============================================================================
+
+# --- Core Data Processing ---
+pandas>=2.0.0
+numpy>=1.24.0
+
+# --- Market Data Ingestion ---
+yfinance>=0.2.31
+requests>=2.31.0
+
+# --- Google Trends ---
+pytrends>=4.9.0
+
+# --- Sentiment Analysis (VADER — lightweight default) ---
+vaderSentiment>=3.3.2
+# transformers>=4.35.0   # Uncomment for FinBERT (requires torch)
+# torch>=2.1.0           # Uncomment for FinBERT support
+
+# --- Machine Learning ---
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+
+# --- Model Explainability ---
+shap>=0.43.0
+
+# --- Web Application ---
+flask>=3.0.0
+
+# --- Visualization ---
+plotly>=5.18.0
+
+# --- Serialization ---
+joblib>=1.3.0
